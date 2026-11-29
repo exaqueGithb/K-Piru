@@ -48,6 +48,12 @@
             "state" : "translated",
             "value" : "%@ 毫升"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL"
+          }
         }
       }
     },
@@ -82,6 +88,12 @@
             "state" : "translated",
             "value" : "%1$@ 毫升 · %2$@%%"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL · %@%%"
+          }
         }
       }
     },
@@ -109,6 +121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@%% 酒精度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%% 도수"
           }
         }
       }
@@ -138,6 +156,12 @@
             "state" : "translated",
             "value" : "正在同步 %lld 筆記錄"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 %lld개 동기화 중"
+          }
         }
       }
     },
@@ -165,6 +189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "≈ %1$@ g · ≈ %2$@ 標準杯"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "≈ %@ g · 표준잔 약 %@잔"
           }
         }
       }
@@ -194,6 +224,12 @@
             "state" : "translated",
             "value" : "劑量"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양"
+          }
         }
       }
     },
@@ -221,6 +257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "啤酒"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "맥주"
           }
         }
       }
@@ -250,6 +292,12 @@
             "state" : "translated",
             "value" : "按質量"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "질량별"
+          }
         }
       }
     },
@@ -277,6 +325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按體積"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부피별"
           }
         }
       }
@@ -306,6 +360,12 @@
             "state" : "translated",
             "value" : "濃度"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "농도"
+          }
         }
       }
     },
@@ -333,6 +393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "降低酒精度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도수 낮추기"
           }
         }
       }
@@ -362,6 +428,12 @@
             "state" : "translated",
             "value" : "飲品"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음료"
+          }
         }
       }
     },
@@ -389,6 +461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "收藏"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기"
           }
         }
       }
@@ -418,6 +496,12 @@
             "state" : "translated",
             "value" : "在 iPhone 上收藏物質或新增記錄，即可在這裡找到。"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에서 물질을 즐겨찾기하거나 기록을 남기면 여기에 나타납니다."
+          }
         }
       }
     },
@@ -445,6 +529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "提高酒精度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도수 높이기"
           }
         }
       }
@@ -474,6 +564,12 @@
             "state" : "translated",
             "value" : "記錄"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록"
+          }
         }
       }
     },
@@ -501,6 +597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已記錄"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록됨"
           }
         }
       }
@@ -530,6 +632,12 @@
             "state" : "translated",
             "value" : "沒有飲品預設"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음료 프리셋 없음"
+          }
         }
       }
     },
@@ -557,6 +665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "還沒有收藏"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기 없음"
           }
         }
       }
@@ -586,6 +700,12 @@
             "state" : "translated",
             "value" : "品脫"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파인트"
+          }
         }
       }
     },
@@ -613,6 +733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "快捷記錄"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 기록"
           }
         }
       }
@@ -642,6 +768,12 @@
             "state" : "translated",
             "value" : "烈酒"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "샷"
+          }
         }
       }
     },
@@ -669,6 +801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "濃度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "함량"
           }
         }
       }
@@ -698,6 +836,12 @@
             "state" : "translated",
             "value" : "正在同步到 iPhone"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone으로 동기화 중"
+          }
         }
       }
     },
@@ -726,6 +870,12 @@
             "state" : "translated",
             "value" : "容量"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부피"
+          }
         }
       }
     },
@@ -753,6 +903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "葡萄酒"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "와인"
           }
         }
       }

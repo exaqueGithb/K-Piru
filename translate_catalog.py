@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Apply zh-Hans, zh-Hant and es translations to a Localizable.xcstrings catalog.
+"""Apply zh-Hans, zh-Hant, es and ko translations to a Localizable.xcstrings catalog.
 
 Chinese lives in `T` below (English -> (Simplified, Traditional)); Spanish lives in
-`localization/es_translations.py` (English -> Spanish) and is applied to every
-catalog key it covers by the same pass.
+`localization/es_translations.py` (English -> Spanish), Korean in
+`localization/ko_translations.py`, each applied to every catalog key it covers by
+the same pass. The Korean table's register and glossary are in `localization/KO_STYLE.md`.
 """
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -8418,6 +8420,12 @@ def canonicalize_catalogs(project_path: Path, languages=CANONICAL_LANGUAGES) -> 
         print(f"  (skipped canonicalize: {project_path} not found)")
         return False
 
+    # A contributor on Linux or on a Mac without Xcode still gets the Python
+    # serialization below; the round-trip is the only part that needs Xcode.
+    if shutil.which("xcodebuild") is None:
+        print("  (skipped canonicalize: no xcodebuild — leaving the script's order)")
+        return False
+
     with tempfile.TemporaryDirectory(prefix="piru-loc-") as tmp:
         tmp_path = Path(tmp)
         export = [
@@ -8477,11 +8485,19 @@ except ImportError:
     ES: dict[str, str] = {}
     ES_ES: dict[str, str] = {}
 
-# `es` is neutral Spanish for every region. `es-ES` is authored as only the few
-# strings Spain must see differently (the iOS Settings app is "Ajustes" there),
-# but written out in full: iOS does NOT fall back per key from es-ES to es — a
-# key missing from the es-ES table shows in English on a Spain iPhone.
-EXTRA_LANGUAGES = {"es": ES, "es-ES": {**ES, **ES_ES}}
+try:
+    from ko_translations import KO
+except ImportError:
+    KO: dict[str, str] = {}
+
+# Languages authored as one flat English -> text table, applied to every catalog
+# key the table covers. `es` is neutral Spanish for every region. `es-ES` is
+# authored as only the few strings Spain must see differently (the iOS Settings
+# app is "Ajustes" there), but written out in full: iOS does NOT fall back per
+# key from es-ES to es — a key missing from the es-ES table shows in English on a
+# Spain iPhone. `ko` is Korean for every region; Korean has no regional variant
+# the app ships.
+EXTRA_LANGUAGES = {"es": ES, "es-ES": {**ES, **ES_ES}, "ko": KO}
 
 if __name__ == "__main__":
     project_root = Path(__file__).resolve().parent
