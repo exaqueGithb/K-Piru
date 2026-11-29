@@ -7,14 +7,24 @@ name: Assemble the release APK
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag the parts were uploaded to, e.g. v1.13-ko.1"
+        required: true
+      apk:
+        description: "Asset file name, e.g. K-Piru-1.13-ko.1.apk"
+        required: true
+      sha256:
+        description: "sha256 of the signed APK"
+        required: true
 
 permissions:
   contents: write
 
 env:
-  TAG: v1.12-ko.1
-  APK: K-Piru-1.12-ko.1.apk
-  SHA256: 848bc4a43b917791fa835f38821d8400ee5990934fde78faafa0d39e8fb9f6b9
+  TAG: ${{ inputs.tag }}
+  APK: ${{ inputs.apk }}
+  SHA256: ${{ inputs.sha256 }}
 
 jobs:
   assemble:
@@ -32,8 +42,7 @@ jobs:
       - name: Join and verify
         run: |
           set -euxo pipefail
-          cat "parts/${APK}.part1" "parts/${APK}.part2" "parts/${APK}.part3" \
-              "parts/${APK}.part4" "parts/${APK}.part5" > "$APK"
+          cat parts/"${APK}".part* > "$APK"
           echo "${SHA256}  ${APK}" | sha256sum -c -
           ls -l "$APK"
 

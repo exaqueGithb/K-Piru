@@ -8,14 +8,19 @@ name: Android APK (source build)
 
 on:
   workflow_dispatch:
+    inputs:
+      marketing_version:
+        description: "Version stamped on the APK (stage.py writes it into Skip.env and the Info.plist)"
+        required: true
+        default: "1.13-ko.1"
 
 permissions:
   contents: read
 
 env:
-  # Without this the APK carries upstream's version number (1.12) and cannot be told apart from
-  # an official build. stage.py writes it into the staged Skip.env and the generated Info.plist.
-  PIRU_LOCAL_MARKETING_VERSION: 1.12-ko.1
+  # Without this the APK carries upstream's version number and cannot be told apart from an
+  # official build. Given at dispatch so a release needs no workflow edit.
+  PIRU_LOCAL_MARKETING_VERSION: ${{ inputs.marketing_version }}
 
 jobs:
   apk:
