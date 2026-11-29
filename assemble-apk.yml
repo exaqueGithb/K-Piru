@@ -1,0 +1,58 @@
+name: Assemble the release APK
+
+# K-Piru: the maintainer's uplink refuses a 172 MiB request body (413), so the signed APK goes
+# up as parts and this run joins them on a runner, which reaches GitHub directly. The joined
+# file is checked against the sha256 of the APK that was signed offline, so the asset published
+# is byte for byte that file. Run once per release; it also clears the parts and probes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: v1.12-ko.1
+  APK: K-Piru-1.12-ko.1.apk
+  SHA256: 848bc4a43b917791fa835f38821d8400ee5990934fde78faafa0d39e8fb9f6b9
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the parts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          mkdir -p parts
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "${APK}.part*" --dir parts
+          ls -l parts
+
+      - name: Join and verify
+        run: |
+          set -euxo pipefail
+          cat "parts/${APK}.part1" "parts/${APK}.part2" "parts/${APK}.part3" \
+              "parts/${APK}.part4" "parts/${APK}.part5" > "$APK"
+          echo "${SHA256}  ${APK}" | sha256sum -c -
+          ls -l "$APK"
+
+      - name: Upload the APK as the release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Remove the parts and the probes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' |
+          while read -r name; do
+            case "$name" in
+              *.part*|probe*.bin) gh release delete-asset "$TAG" "$name" --repo "$GITHUB_REPOSITORY" --yes ;;
+            esac
+          done
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
