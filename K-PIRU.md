@@ -71,9 +71,10 @@ Upstream's issue tracker is the wrong place for these.
 
 ## Building it yourself
 
-Actions ▸ **Android APK (source build)** ▸ *Run workflow*. The run builds the release APK
-unsigned and uploads it as an artifact; sign it with any key (`android/tools/sign-apk.sh`) and
-install. The key used for the releases published here is not in the repository — a release
+Actions ▸ **Android APK (source build)** ▸ *Run workflow*, and give it the version to stamp
+(`1.13-ko.1`; the workflow passes it to `stage.py` as `PIRU_LOCAL_MARKETING_VERSION`). The run
+builds the release APK unsigned and uploads it as an artifact; sign it with any key
+(`android/tools/sign-apk.sh`) and install. The key used for the releases published here is not in the repository — a release
 signed with another key cannot update an installed K-Piru, only sit beside it.
 
 The build takes roughly two and a half hours on a macOS runner.
