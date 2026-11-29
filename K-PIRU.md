@@ -36,8 +36,16 @@ releases and has nothing to offer this build, so watch this repository's Release
   launcher-shortcut labels.
 - Korean is offered in **Settings ▸ Language** next to the languages upstream ships; with the
   phone set to Korean the app opens in Korean.
-- **Substance reference text stays English.** Names, descriptions and dose tables come from the
-  bundled database, which has no Korean rows; the interface around them is Korean.
+- **Substance titles are Korean where KJournal's Korean list names them** — 136 substances,
+  including 디펜히드라민, 카페인, 케타민 and 알프라졸람. The rest, mostly research chemicals and
+  code names like 2C-B or MDMA, keep their canonical name, as they do in every language. The
+  titles come from the app (`KoreanSubstanceNames.swift`) because the bundled database is
+  upstream's and checksum-pinned; their source is the Korean substance list the KJournal Android
+  app ships (`assets/Substances.json`, mapped through `KJournal/KJournal-iOS`
+  `port/i18n/substance_names.ko.json`). Search finds a substance by either its Korean or its
+  English name, and Settings ▸ **English Substance Names** puts every title back to canonical.
+- **Substance descriptions and dose tables stay English.** They come from the bundled database,
+  which has no Korean prose; the interface around them is Korean.
 - Style and terminology decisions are in [`localization/KO_STYLE.md`](localization/KO_STYLE.md).
 
 ## Reporting a translation problem
@@ -59,7 +67,8 @@ Upstream's issue tracker is the wrong place for these.
   3. a version string that names this build (`1.13-ko.1`);
   4. the GitHub Actions workflow and scripts that build the APK on a hosted runner;
   5. a **Korean Build** section in Settings ▸ About that names the maintainer (X `@jiwxn4`,
-     Discord `jiwxn3`) and links this repository.
+     Discord `jiwxn3`) and links this repository;
+  6. Korean substance titles for the 136 substances KJournal's Korean substance list names.
 - Substance data shown in the app comes from TripSit, PsychonautWiki, DailyMed, PubChem,
   Erowid (PIHKAL/TIHKAL), DEA Orange Book, dose.wiki and Wikidata, with per-field citations; the
   full list and licenses are in the app under Settings ▸ About ▸ Licenses.

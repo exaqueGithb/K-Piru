@@ -2,7 +2,8 @@
 
 > **This repository is K-Piru: an unofficial Korean build of Piru for Android.** It installs
 > beside the official app as `io.github.exaquegithb.kpiru` (launcher name **K-Piru**) and carries
-> a Korean translation of the interface (4,297 strings) on top of Piru 1.13. The Korean
+> a Korean translation of the interface (4,297 strings) and Korean substance titles for the 136
+> substances the KJournal Korean substance list names, on top of Piru 1.13. The Korean
 > localization and this build are by **Cleo** (X [`@jiwxn4`](https://x.com/jiwxn4) · Discord
 > `jiwxn3`); Piru itself is by Kirika, and this build is not affiliated with or endorsed by them.
 > Everything here except the localization, the separate package identity and the Android build

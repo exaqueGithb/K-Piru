@@ -95,8 +95,11 @@ struct AppLanguageTests {
         #expect(ContentLanguage(localization: "zh-Hant") == .zhHant)
         #expect(ContentLanguage(localization: "zh-Hans") == .zhHans)
         #expect(ContentLanguage(localization: "en") == .en)
-        // The substance database carries no Korean rows yet, so a Korean UI
-        // reads the English substance text rather than showing nothing.
-        #expect(ContentLanguage(localization: "ko") == .en)
+        // Korean reads the English substance text (the database carries no Korean
+        // prose); only the substance titles are Korean, from KoreanSubstanceNames.
+        #expect(ContentLanguage(localization: "ko") == .ko)
+        #expect(ContentLanguage(localization: "ko-KR") == .ko)
+        #expect(!ContentLanguage.ko.isChinese)
+        #expect(ContentLanguage.ko.clauses(column: "language") == ContentLanguage.en.clauses(column: "language"))
     }
 }
