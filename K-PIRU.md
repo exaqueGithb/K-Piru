@@ -1,0 +1,79 @@
+# K-Piru — unofficial Korean build for Android
+
+Piru's Android app, rebuilt from this repository's source with the interface translated into
+Korean, packaged as its own app so it can be installed **next to** the official Piru.
+
+- **Package:** `io.github.exaquegithb.kpiru` · **Launcher name:** K-Piru · **Version:** 1.12-ko.1
+- **Platform:** Android only (Android 9 / API 28 or newer, 64-bit ARM). iOS, watchOS and macOS
+  apps cannot be installed from a file like this — use the official app there.
+- **Unofficial.** Maintained by [@exaqueGithb](https://github.com/exaqueGithb), not by Piru's
+  developer Kirika, and not affiliated with or endorsed by the project. Please do not report
+  K-Piru bugs to upstream unless they also happen on an official build.
+
+## Install
+
+1. Download the APK from [Releases](../../releases/latest).
+2. Open it on the phone. Android asks to allow installing unknown apps for whichever app you open
+   the file in (Files, Chrome, …) — allow it for that app, and Android warns that the developer is
+   unknown. That warning is correct: this build is signed with a maintainer's own key, not with
+   the key of the official app.
+3. It installs alongside official Piru, which stays untouched.
+
+**Two apps, two journals.** Being a separate package, K-Piru starts with an empty journal and
+cannot read the official app's data. To bring a journal over, export it from official Piru and
+import it in K-Piru (Settings ▸ Data), or share a session between the two apps.
+
+**Updates.** Install a newer APK from Releases over the installed one; the signing key stays the
+same, so it updates in place. The app's built-in "Check for updates" only looks at official
+releases and has nothing to offer this build, so watch this repository's Releases instead.
+
+## What is translated
+
+- **3,924 strings** across the four string catalogs: app 3,611, widget 160, live activity 127,
+  watch app 26. The Android APK carries the 3,611 app strings plus the three launcher-shortcut
+  labels.
+- Korean is offered in **Settings ▸ Language** next to the languages upstream ships; with the
+  phone set to Korean the app opens in Korean.
+- **Substance reference text stays English.** Names, descriptions and dose tables come from the
+  bundled database, which has no Korean rows; the interface around them is Korean.
+- Style and terminology decisions are in [`localization/KO_STYLE.md`](localization/KO_STYLE.md).
+
+## Reporting a translation problem
+
+Open an issue here with the screen it appears on and the text you expected (a screenshot helps).
+Upstream's issue tracker is the wrong place for these.
+
+## Source, license and credit
+
+- **Piru** © Kirika — [github.com/kageroumado/piru](https://github.com/kageroumado/piru) ·
+  [kagerou.glass](https://kagerou.glass) · [Discord](https://discord.gg/hbpMZhPSdx).
+  Piru is licensed **GPL-3.0**; the license text is in [LICENSE](LICENSE).
+- This repository holds the **complete corresponding source** of every release here. Its first
+  commit is upstream's tree at `8b587e9` (Piru 1.12); the Korean localization and the K-Piru
+  packaging are the commits on top, so a diff against that commit shows exactly what this build
+  adds.
+- This build changes only these things:
+  1. the Korean localization;
+  2. a separate Android application ID and launcher name, so it installs beside the official app;
+  3. a version string that names this build (`1.12-ko.1`);
+  4. the GitHub Actions workflow and scripts that build the APK on a hosted runner.
+- Substance data shown in the app comes from TripSit, PsychonautWiki, DailyMed, PubChem,
+  Erowid (PIHKAL/TIHKAL), DEA Orange Book, dose.wiki and Wikidata, with per-field citations; the
+  full list and licenses are in the app under Settings ▸ About ▸ Licenses.
+- The Korean translation is meant to be offered upstream as a pull request. If upstream ships
+  Korean in official Piru, this build stops being necessary.
+
+## Building it yourself
+
+Actions ▸ **Android APK (source build)** ▸ *Run workflow*. The run builds the release APK
+unsigned and uploads it as an artifact; sign it with any key (`android/tools/sign-apk.sh`) and
+install. The key used for the releases published here is not in the repository — a release
+signed with another key cannot update an installed K-Piru, only sit beside it.
+
+The build takes roughly two and a half hours on a macOS runner.
+
+## Known differences from the official app
+
+- Links that open official Piru (`kagerou.glass/piru/log`, `/piru/open`) cannot verify this
+  package's signature, so they open in the browser instead of in K-Piru. `piru://` links work.
+- The launcher icon and in-app branding still say Piru; only the launcher label says K-Piru.
