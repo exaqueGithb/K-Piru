@@ -20,9 +20,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
-    <!-- K-Piru: the name on the launcher. The Swift module and the in-app brand stay Piru. -->
     <application
-        android:label="K-Piru"
+        android:label="${PRODUCT_NAME}"
         android:name=".AndroidAppMain"
         android:supportsRtl="true"
         android:allowBackup="false"

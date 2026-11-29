@@ -190,6 +190,11 @@
                 stage.tab(.journal)
                 stage.present(.skins)
             },
+            Screen(name: "skins-studio") { stage in
+                SkinsStudioShot.wanted = true
+                stage.tab(.journal)
+                stage.present(.skins)
+            },
             Screen(name: "settings") { stage in
                 stage.tab(.journal)
                 stage.present(.settings)
@@ -392,6 +397,9 @@
             chart("chart-tolerance-selected", state: "Modeled Tolerance, the point two days ahead selected") { stage in
                 stage.select(.tolerance, at: DebugClock.now.addingTimeInterval(2 * 86_400))
                 stage.push(.insight(.tolerance), in: .insights)
+            },
+            chart("chart-timeline", pages: 6, state: "the vertical timeline pushed from the Journal, opened at Now") { stage in
+                stage.push(.timeline, in: .journal)
             },
         ].flatMap(\.self)
 

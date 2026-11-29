@@ -13,6 +13,8 @@ struct TimelineStripDayContent: View {
     @Environment(\.appNavigator) private var navigator
     @Environment(\.selectedRecord) private var selectedRecord
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
+    /// The hour pills' text size, which the canvas cannot scale itself.
+    @ScaledMetric(relativeTo: .footnote) private var hourMarkFontSize = TimelineGutterFont.primary.size
 
     /// Horizontal inset of every bubble within its column, so a session
     /// envelope's edge stays visible around the bubbles it wraps.
@@ -46,6 +48,9 @@ struct TimelineStripDayContent: View {
                 gutterMarks
                 doseDots
                 bubbleColumn(width: columnWidth)
+                #if os(Android)
+                    .environment(\.timelineBubbleWidth, bubbleWidth)
+                #endif
                     .offset(x: columnX)
             }
         }
@@ -55,6 +60,12 @@ struct TimelineStripDayContent: View {
                 .padding(.leading, TimelineGutter.edgeInset)
                 .padding(.top, Self.dayTagTop(breakAbove: day.breakAbove))
         }
+        #if os(Android)
+        // The strip is a chart: time runs down one axis at its left edge, in every language.
+        // Android mirrors a layout by the system language even where the app has no strings
+        // for it, which put the bubbles over the curve.
+        .environment(\.layoutDirection, .leftToRight)
+        #endif
     }
 
     /// Slice-local y below which no gutter mark may start: the day tag and
@@ -65,17 +76,12 @@ struct TimelineStripDayContent: View {
 
     // MARK: Gutter marks
 
-    /// Hour pills, dose capsules and the Now tag, each hanging from the
-    /// strip's leading edge across the axis. Drawn under the dose dots, so a
-    /// capsule is pinned by the dot in its slot.
+    /// Dose capsules and the Now tag, each hanging from the strip's leading
+    /// edge across the axis. Drawn under the dose dots, so a capsule is pinned
+    /// by the dot in its slot. The hour pills are on the canvas
+    /// (``drawHourMarks(in:visibleY:)``).
     private var gutterMarks: some View {
         ZStack(alignment: .topLeading) {
-            ForEach(day.hourTicks) { tick in
-                if let label = tick.label {
-                    TimelineHourMark(text: label)
-                        .offset(x: TimelineGutter.edgeInset, y: tick.y - TimelineGutterMarkMetrics.singleLineHeight / 2)
-                }
-            }
             ForEach(day.cardGroups.filter(\.showsTimeLabel)) { group in
                 TimelineTimeCapsule(date: group.representativeTime)
                     .offset(x: TimelineGutter.edgeInset, y: group.labelY - TimelineGutterMarkMetrics.singleLineHeight / 2)
@@ -98,11 +104,12 @@ struct TimelineStripDayContent: View {
     private func milestoneMarks(bubbleLeft: CGFloat, laneWidth: CGFloat, trailingEdge: CGFloat) -> some View {
         let x = TimelineMilestoneLane.markX(axisX: TimelineGutter.axisX, curveWidth: laneWidth)
         return ForEach(day.milestones) { milestone in
-            if TimelineMilestoneLane.fits(
+            let width = TimelineMilestoneLane.markWidth(
                 markX: x, bubbleLeft: bubbleLeft,
                 trailingEdge: trailingEdge, clearOfCards: milestone.clearOfCards,
-            ) {
-                TimelineMilestoneMark(milestone: milestone, color: milestoneColor)
+            )
+            if width >= TimelineMilestoneLane.minimumMarkWidth {
+                TimelineMilestoneMark(milestone: milestone, color: milestoneColor, width: width)
                     .offset(x: x, y: milestone.y - TimelineMilestoneLane.markHeight / 2)
             }
         }
@@ -341,6 +348,18 @@ struct TimelineStripDayContent: View {
                 ),
             )
             context.blendMode = .normal
+        }
+
+        drawHourMarks(in: &context, visibleY: visibleY)
+    }
+
+    /// The hour pills, last: opaque, each covers the axis, the gridline and
+    /// the curves it hangs across, and the live edge's fade leaves it whole.
+    private func drawHourMarks(in context: inout GraphicsContext, visibleY: ClosedRange<CGFloat>) {
+        let fontSize = min(hourMarkFontSize, TimelineGutterFont.primary.maximumSize)
+        for tick in day.hourTicks where visibleY.contains(tick.y) {
+            guard let label = tick.label else { continue }
+            TimelineHourMark.draw(label, atY: tick.y, fontSize: fontSize, in: &context)
         }
     }
 
@@ -630,11 +649,25 @@ struct SessionEnvelopeButton: View {
                         .fill(Color.primary.opacity(0.015))
                 }
                 .overlay {
-                    RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
-                        .strokeBorder(
-                            TimelineGlass.edgeHighlight(colorScheme: colorScheme, floor: Color.primary.opacity(0.06)),
-                            lineWidth: 0.5,
-                        )
+                    #if os(Android)
+                        // Compose paints a gradient stroke on the GPU, and a mask
+                        // there is two offscreen buffers the size of the envelope.
+                        RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
+                            .strokeBorder(
+                                TimelineGlass.edgeHighlight(colorScheme: colorScheme, floor: Color.primary.opacity(0.06)),
+                                lineWidth: 0.5,
+                            )
+                    #else
+                        // The gradient as its own layer under a hairline mask, never
+                        // as the stroke's paint: a gradient-painted shape is
+                        // rasterized on the main thread across its whole bounding
+                        // box, which for an envelope is ~25 ms the frame it scrolls in.
+                        TimelineGlass.edgeHighlight(colorScheme: colorScheme, floor: Color.primary.opacity(0.06))
+                            .mask {
+                                RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
+                                    .strokeBorder(lineWidth: 0.5)
+                            }
+                    #endif
                 }
                 .shadow(color: .black.opacity(colorScheme == .dark ? 0.2 : 0.04), radius: 12, y: 4)
         case .edged, .soft, .paper, .neon, .frosted:

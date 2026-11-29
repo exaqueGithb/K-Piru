@@ -1,5 +1,5 @@
 {
-  "originHash" : "08e5d937249fd8aca117f28704ec9fedec0ebb6a6bf35586263e2930bf5a1ebb",
+  "originHash" : "9a4a16beba562edec667ac6e3c6969a8347d465c46f40152a0b7aaa38c3ce7b6",
   "pins" : [
     {
       "identity" : "elfkit",
@@ -69,7 +69,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/skiptools/skip-fuse-ui.git",
       "state" : {
-        "revision" : "e605528257816d7d1b65a48e05035b594f185850",
+        "revision" : "592672ecc5e1dbd6e4ee4334706957da825f4f4c",
         "version" : "1.19.4"
       }
     },
@@ -96,7 +96,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/skiptools/skip-ui.git",
       "state" : {
-        "revision" : "7371db7ba7cb87fcc0223c8a660aa3dbeb16d3fb",
+        "revision" : "41a3da1c981a317cbb57e03e2a9e10d7fc7aa3ef",
         "version" : "1.66.4"
       }
     },
@@ -186,8 +186,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-syntax.git",
       "state" : {
-        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
-        "version" : "604.0.0"
+        "revision" : "4799286537280063c85a32f09884cfbca301b1a1",
+        "version" : "602.0.0"
       }
     },
     {

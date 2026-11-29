@@ -274,20 +274,13 @@ def stage_template(tree: Path):
     package = tree / "Package.swift"
     package.write_text(package.read_text().replace("@COMPAT_PATH@", str(ANDROID / "Compat")))
     env = tree / "Skip.env"
-    marketing, build = local_marketing_version(*project_versions())
+    marketing, build = project_versions()
     text = re.sub(
         r"(?m)^MARKETING_VERSION = .*$", f"MARKETING_VERSION = {marketing}", env.read_text()
     )
     env.write_text(
         re.sub(r"(?m)^CURRENT_PROJECT_VERSION = .*$", f"CURRENT_PROJECT_VERSION = {build}", text)
     )
-
-
-def local_marketing_version(marketing: str, build: str) -> tuple[str, str]:
-    """The versions this build names itself with. A downstream build sets
-    PIRU_LOCAL_MARKETING_VERSION (1.12-ko.1) so its APK says which build it is while the iOS
-    target keeps shipping upstream's number."""
-    return os.environ.get("PIRU_LOCAL_MARKETING_VERSION") or marketing, build
 
 
 def project_versions():
@@ -470,7 +463,7 @@ def build_settings() -> dict[str, str]:
     settings: dict[str, str] = {}
     for key, value in re.findall(r"(?m)^\s*([A-Z][A-Z0-9_]*) = \"?([^\";\n]*)\"?;", pbxproj):
         settings.setdefault(key, value)
-    marketing, build = local_marketing_version(*project_versions())
+    marketing, build = project_versions()
     settings["MARKETING_VERSION"] = marketing
     settings["CURRENT_PROJECT_VERSION"] = build
     settings["PRODUCT_BUNDLE_IDENTIFIER"] = settings["PIRU_BUNDLE_ID"]

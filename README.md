@@ -1,13 +1,5 @@
 # Piru
 
-> **This repository is K-Piru: an unofficial Korean build of Piru for Android.** It installs
-> beside the official app as `io.github.exaquegithb.kpiru` (launcher name **K-Piru**) and carries
-> a Korean translation of the interface (3,924 strings). It is not affiliated with or endorsed by
-> Piru's developer, Kirika. Everything here except the localization, the separate package identity
-> and the Android build setup is upstream Piru, GPL-3.0. Downloads, what changed, and how to report
-> a translation mistake: **[K-PIRU.md](K-PIRU.md)**. The store links below are upstream's, for the
-> official app.
-
 Piru puts doses, timestamped notes and estimated drug-level curves on one timeline. Its offline substance reference shows where each field comes from and lets you choose which sources take priority.
 
 <a href="https://kagerou.glass/get/piru/ios?from=readme"><img src=".github/download-iphone.svg" alt="Get Piru for iPhone on the App Store" width="270" height="60"></a>

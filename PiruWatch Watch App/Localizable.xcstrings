@@ -48,12 +48,6 @@
             "state" : "translated",
             "value" : "%@ 毫升"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ mL"
-          }
         }
       }
     },
@@ -88,12 +82,6 @@
             "state" : "translated",
             "value" : "%1$@ 毫升 · %2$@%%"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ mL · %@%%"
-          }
         }
       }
     },
@@ -122,11 +110,33 @@
             "state" : "translated",
             "value" : "%@%% 酒精度"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "%lld of %lld taken" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@%% 도수"
+            "value" : "%lld de %lld tomadas"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de %lld tomadas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已服用 %lld / %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已服用 %lld / %lld"
           }
         }
       }
@@ -156,12 +166,6 @@
             "state" : "translated",
             "value" : "正在同步 %lld 筆記錄"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기록 %lld개 동기화 중"
-          }
         }
       }
     },
@@ -189,12 +193,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "≈ %1$@ g · ≈ %2$@ 標準杯"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "≈ %@ g · 표준잔 약 %@잔"
           }
         }
       }
@@ -224,12 +222,6 @@
             "state" : "translated",
             "value" : "劑量"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "양"
-          }
         }
       }
     },
@@ -257,12 +249,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "啤酒"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "맥주"
           }
         }
       }
@@ -292,12 +278,6 @@
             "state" : "translated",
             "value" : "按質量"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "질량별"
-          }
         }
       }
     },
@@ -326,11 +306,33 @@
             "state" : "translated",
             "value" : "按體積"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "Collapses the list" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "부피별"
+            "value" : "Contrae la lista"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrae la lista"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "折叠列表"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摺疊列表"
           }
         }
       }
@@ -360,12 +362,6 @@
             "state" : "translated",
             "value" : "濃度"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "농도"
-          }
         }
       }
     },
@@ -393,12 +389,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "降低酒精度"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "도수 낮추기"
           }
         }
       }
@@ -428,11 +418,33 @@
             "state" : "translated",
             "value" : "飲品"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "Expands the list" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음료"
+            "value" : "Expande la lista"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expande la lista"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展开列表"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展開列表"
           }
         }
       }
@@ -462,12 +474,6 @@
             "state" : "translated",
             "value" : "收藏"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "즐겨찾기"
-          }
         }
       }
     },
@@ -495,12 +501,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 iPhone 上收藏物質或新增記錄，即可在這裡找到。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone에서 물질을 즐겨찾기하거나 기록을 남기면 여기에 나타납니다."
           }
         }
       }
@@ -530,12 +530,6 @@
             "state" : "translated",
             "value" : "提高酒精度"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "도수 높이기"
-          }
         }
       }
     },
@@ -563,12 +557,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "記錄"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기록"
           }
         }
       }
@@ -598,11 +586,33 @@
             "state" : "translated",
             "value" : "已記錄"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "My Meds" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록됨"
+            "value" : "Mis medicamentos"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis medicamentos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的用药"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的用藥"
           }
         }
       }
@@ -632,12 +642,6 @@
             "state" : "translated",
             "value" : "沒有飲品預設"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음료 프리셋 없음"
-          }
         }
       }
     },
@@ -666,11 +670,61 @@
             "state" : "translated",
             "value" : "還沒有收藏"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "No meds today" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "즐겨찾기 없음"
+            "value" : "Sin medicamentos hoy"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin medicamentos hoy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日无用药"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日無用藥"
+          }
+        }
+      }
+    },
+    "Not taken yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no tomada"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no tomada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未服用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未服用"
           }
         }
       }
@@ -700,12 +754,6 @@
             "state" : "translated",
             "value" : "品脫"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "파인트"
-          }
         }
       }
     },
@@ -734,11 +782,61 @@
             "state" : "translated",
             "value" : "快捷記錄"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "Records this entry" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "빠른 기록"
+            "value" : "Guarda este registro"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda este registro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存这条记录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存這筆記錄"
+          }
+        }
+      }
+    },
+    "Removes this entry" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quita este registro"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quita este registro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除这条记录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除這筆記錄"
           }
         }
       }
@@ -768,11 +866,61 @@
             "state" : "translated",
             "value" : "烈酒"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "Skipped" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "샷"
+            "value" : "Omitida"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitida"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已跳过"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已跳過"
+          }
+        }
+      }
+    },
+    "Skipped for today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitida por hoy"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitida por hoy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天已跳过"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天已跳過"
           }
         }
       }
@@ -802,11 +950,33 @@
             "state" : "translated",
             "value" : "濃度"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "Supplements" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "함량"
+            "value" : "Suplementos"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suplementos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "膳食补充剂"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "膳食補充劑"
           }
         }
       }
@@ -836,11 +1006,61 @@
             "state" : "translated",
             "value" : "正在同步到 iPhone"
           }
-        },
-        "ko" : {
+        }
+      }
+    },
+    "Take All" : {
+      "localizations" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone으로 동기화 중"
+            "value" : "Tomar todo"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomar todo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部服用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部服用"
+          }
+        }
+      }
+    },
+    "Taken" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomada"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摄入"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "攝入"
           }
         }
       }
@@ -870,12 +1090,6 @@
             "state" : "translated",
             "value" : "容量"
           }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "부피"
-          }
         }
       }
     },
@@ -903,12 +1117,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "葡萄酒"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "와인"
           }
         }
       }
