@@ -1,0 +1,44 @@
+name: Android APK (source build)
+
+# K-Piru: builds the release APK for this repository's own Android package
+# (io.github.exaquegithb.kpiru) from source on a GitHub-hosted macOS runner, then leaves it
+# unsigned. The maintainer signs it with the key that lives only in their keychain and attaches
+# it to a release; see K-PIRU.md. Started by hand, so a push never spends two and a half hours
+# of build time on its own.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Without this the APK carries upstream's version number (1.12) and cannot be told apart from
+  # an official build. stage.py writes it into the staged Skip.env and the generated Info.plist.
+  PIRU_LOCAL_MARKETING_VERSION: 1.12-ko.1
+
+jobs:
+  apk:
+    runs-on: macos-15
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build the APK
+        run: bash .github/ci/android-apk.sh
+      - name: Upload the APK and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpiru-android-build
+          path: |
+            /Users/runner/piru-android/stage/.build/Android/app/outputs/apk/debug/*.apk
+            /Users/runner/piru-android/build/*.log
+            /Users/runner/piru-android/build/app.errors
+          if-no-files-found: warn
+          retention-days: 14
