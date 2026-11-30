@@ -31,7 +31,7 @@ releases and has nothing to offer this build, so watch this repository's Release
 
 ## What is translated
 
-- **4,297 strings** across the four string catalogs: app 3,947, widget 176, live activity 134,
+- **4,302 strings** across the four string catalogs: app 3,952, widget 176, live activity 134,
   watch app 40. The Android APK carries the app catalog's strings plus the three
   launcher-shortcut labels.
 - Korean is offered in **Settings ▸ Language** next to the languages upstream ships; with the
