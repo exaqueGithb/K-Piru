@@ -100,3 +100,15 @@ SSRI, SNRI, MAOI, CYP2D6, GABA-A, NMDA, 5-HT2A 같은 약리 약어는 영문 �
 ## 남은 것
 
 숫자·기호만 있는 문자열(예: `%@`, `·`, `--`)과 단위(예: `mg`, `mL`, `bpm`), 화학 약어(예: `Cmax`, `LogP`, `SMILES`), 그리고 해외 위기상담·중독상담 기관 이름(예: `Samaritans`, `Giftnotruf`, `Línea de la Vida`)과 데이터 출처 도메인은 번역하지 않고 원문을 둡니다. 카탈로그별로 본앱 156개·위젯 7개·라이브 액티비티 5개·워치 1개가 여기에 해당하며, 한국어 문장이 필요한 키는 남아 있지 않습니다.
+
+## 물질 이름
+
+- KJournal 한국어판의 물질 목록(`assets/Substances.json`, 영문명 대응표는 KJournal-iOS
+  `port/i18n/substance_names.ko.json`)에 한국어 이름이 있는 물질은 그 이름을 씁니다: 디펜히드라민,
+  카페인, 케타민, 알프라졸람. 표는 `Piru/Data/SubstanceDB/KoreanSubstanceNames.swift`에 있고,
+  출처 목록은 `localization/substance-names-ko.json`에 그대로 남겨 두었습니다.
+- 한국어 관용 표기가 없는 연구화학물질·코드명(2C-B, MDMA, LSD, 1cP-LSD)은 영문 표기를 그대로
+  둡니다. KJournal도 같은 방식입니다.
+- 식물과 그 성분을 구분합니다: Cannabis는 대마, THC는 THC(성분), Psilocybin은 실로시빈,
+  Psilocybin mushrooms는 실로시빈 버섯.
+- 앱의 물질 설명·복용량 표는 아직 영문입니다. 번역하지 않은 것이지, 빠뜨린 것이 아닙니다.
